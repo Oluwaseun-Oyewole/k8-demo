@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://github.com/Oluwaseun-Oyewole/k8-demo
     targetRevision: main
-    path: k8
+    path: k8s
   destination:
     server: https://kubernetes.default.svc
     namespace: k8-demo
