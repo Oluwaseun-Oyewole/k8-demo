@@ -9,4 +9,4 @@ resources:
 images:
   - name: nest-app
     newName: ghcr.io/oluwaseun-oyewole/k8s-demo
-    newTag: v1
+    newTag: sha-56ddf423005169661075f8847ac49a62fb574713
