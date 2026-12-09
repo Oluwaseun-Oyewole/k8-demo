@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: k8-demo
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Oluwaseun-Oyewole/k8-demo
+    targetRevision: main
+    path: k8
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: k8-demo
+  syncPolicy:
+    automated:
+      prune: true # delete what you delete from Git
+      selfHeal: true # undo manual changes in the cluster
