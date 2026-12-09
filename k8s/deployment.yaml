@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: k8-demo
+  namespace: k8-demo
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: k8-demo
+
+  template:
+    metadata:
+      labels:
+        app: k8-demo
+
+    spec:
+      containers:
+        - name: k8-demo
+          image: k8-demo:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: k8-demo-config
+            - secretRef:
+                name: k8-demo-secret
+                optional: true
+          # Ready to receive traffic?
+          readinessProbe:
+            httpGet: { path: /health, port: 8000 }
+            periodSeconds: 5
+          # Still alive? If not, restart it
+          livenessProbe:
+            httpGet: { path: /health, port: 8000 }
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { cpu: 500m, memory: 256Mi }
+
+      imagePullSecrets:
+        - name: ghcr-pull
