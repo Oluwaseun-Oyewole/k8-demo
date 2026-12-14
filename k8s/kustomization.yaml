@@ -5,6 +5,8 @@ resources:
   - configmap.yaml
   - deployment.yaml
   - service.yaml
+  - postgres-service.yaml
+  - postgres-statefulset.yaml
 
 images:
   - name: nest-app
