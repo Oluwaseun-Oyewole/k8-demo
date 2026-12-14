@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: k8-demo
-          image: k8-demo:v1
+          image: nest-app
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000
@@ -29,6 +29,12 @@ spec:
             - secretRef:
                 name: k8-demo-secret
                 optional: true
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: POSTGRES_PASSWORD
           # Ready to receive traffic?
           readinessProbe:
             httpGet: { path: /health, port: 8000 }
@@ -44,12 +50,3 @@ spec:
 
       imagePullSecrets:
         - name: ghcr-pull
-
-      env:
-        - name: DB_PASSWORD
-          valueFrom:
-          secretKeyRef:
-            name: postgres-secret
-            key: POSTGRES_PASSWORD
-        - name: DATABASE_URL
-          value: postgres://app:$(DB_PASSWORD)@postgres:5432/appdb
