@@ -44,3 +44,12 @@ spec:
 
       imagePullSecrets:
         - name: ghcr-pull
+
+      env:
+        - name: DB_PASSWORD
+          valueFrom:
+          secretKeyRef:
+            name: postgres-secret
+            key: POSTGRES_PASSWORD
+        - name: DATABASE_URL
+          value: postgres://app:$(DB_PASSWORD)@postgres:5432/appdb

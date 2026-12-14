@@ -44,6 +44,22 @@ $ npm run start:dev
 $ npm run start:prod
 ```
 
+## Run with PostgreSQL (Docker Compose)
+
+```bash
+cp .env.example .env        # optional; defaults work out of the box
+docker compose up -d --build
+```
+
+This starts `db` (Postgres 17, data in the `pgdata` volume) and `app`. The app starts only after Postgres passes `pg_isready`. If port 8000 is taken, set `APP_PORT` to another host port.
+
+| Endpoint         | Purpose                                                    |
+| ---------------- | ---------------------------------------------------------- |
+| `GET /health`    | Liveness: the process is up (doesn't touch the database)   |
+| `GET /health/db` | Postgres ping: `200` when it's up, `503` when it's down    |
+
+To run the app on your machine against the compose database: `docker compose up -d db && npm run start:dev`.
+
 ## Run tests
 
 ```bash

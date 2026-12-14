@@ -6,3 +6,7 @@ metadata:
 data:
   NODE_ENV: production
   PORT: '8000'
+  DB_HOST: postgres
+  DB_PORT: '5432'
+  DB_USER: app
+  DB_NAME: appdb
