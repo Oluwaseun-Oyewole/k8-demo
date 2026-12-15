@@ -35,6 +35,7 @@ spec:
                 secretKeyRef:
                   name: postgres-secret
                   key: POSTGRES_PASSWORD
+         
           # Ready to receive traffic?
           readinessProbe:
             httpGet: { path: /health, port: 8000 }

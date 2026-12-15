@@ -7,6 +7,8 @@ resources:
   - service.yaml
   - postgres-service.yaml
   - postgres-statefulset.yaml
+  - gateway.yaml
+  - httproute.yaml
 
 images:
   - name: nest-app
